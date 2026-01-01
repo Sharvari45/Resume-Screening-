@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container results-container">
+        <header>
+            <h1>Ranking Results</h1>
+            <p>Resumes are ranked using Cosine Similarity scores.</p>
+        </header>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Candidate File</th>
+                    <th>Relevance Score</th>
+                    <th>Missing Skills/Keywords</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for res in results %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td class="filename">{{ res.filename }}</td>
+                    <td>
+                        <span class="score-pill">{{ res.score }}%</span>
+                    </td>
+                    <td>
+                        {% if res.missing %}
+                            <div class="tags-container">
+                                {% for word in res.missing %}
+                                    <span class="tag">{{ word }}</span>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <span class="text-muted">No major missing keywords</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="actions">
+            <a href="/" class="btn-secondary">← Screen More Resumes</a>
+        </div>
+    </div>
+</body>
+</html>

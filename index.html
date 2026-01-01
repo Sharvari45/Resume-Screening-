@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Screening System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Resume Screening AI</h1>
+            <p>Rank resumes based on job description relevance using TF-IDF.</p>
+        </header>
+
+        <section class="form-section">
+            <form action="/" method="POST" enctype="multipart/form-data">
+                <div class="input-group">
+                    <label for="job_description"><strong>Job Description</strong></label>
+                    <textarea 
+                        id="job_description" 
+                        name="job_description" 
+                        placeholder="Paste the full job requirements here..." 
+                        required></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label for="resumes"><strong>Upload Resumes (PDF or TXT)</strong></label>
+                    <input 
+                        type="file" 
+                        id="resumes" 
+                        name="resumes" 
+                        multiple 
+                        accept=".pdf,.txt" 
+                        required>
+                    <small>You can select multiple files at once.</small>
+                </div>
+
+                <button type="submit" class="btn-primary">Analyze & Rank Resumes</button>
+            </form>
+        </section>
+    </div>
+</body>
+</html>
